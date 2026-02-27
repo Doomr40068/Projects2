@@ -1,0 +1,39 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34525.116
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ObrozovAAG", "ObrozovAAG\ObrozovAAG.csproj", "{58759051-3E27-441B-AEF7-BD94EED16F0E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ObrozovAAG.Android", "ObrozovAAG.Android\ObrozovAAG.Android.csproj", "{021F74FD-059F-46E9-8FA7-4B26EB27DE22}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ObrozovAAG.Desktop", "ObrozovAAG.Desktop\ObrozovAAG.Desktop.csproj", "{ACAD3089-8417-4F17-96C9-14E7422B3B4D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{58759051-3E27-441B-AEF7-BD94EED16F0E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{58759051-3E27-441B-AEF7-BD94EED16F0E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{58759051-3E27-441B-AEF7-BD94EED16F0E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{58759051-3E27-441B-AEF7-BD94EED16F0E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{021F74FD-059F-46E9-8FA7-4B26EB27DE22}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{021F74FD-059F-46E9-8FA7-4B26EB27DE22}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{021F74FD-059F-46E9-8FA7-4B26EB27DE22}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{021F74FD-059F-46E9-8FA7-4B26EB27DE22}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{021F74FD-059F-46E9-8FA7-4B26EB27DE22}.Release|Any CPU.Build.0 = Release|Any CPU
+		{021F74FD-059F-46E9-8FA7-4B26EB27DE22}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{ACAD3089-8417-4F17-96C9-14E7422B3B4D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ACAD3089-8417-4F17-96C9-14E7422B3B4D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ACAD3089-8417-4F17-96C9-14E7422B3B4D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ACAD3089-8417-4F17-96C9-14E7422B3B4D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B38B6AA0-CAF1-4603-9F9E-57BBC63F6227}
+	EndGlobalSection
+EndGlobal

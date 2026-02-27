@@ -1,0 +1,266 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="using:TaskOneThemes"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:TaskOneThemes.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="700"
+             xmlns:converters="clr-namespace:TaskOneThemes.Converters"
+             x:Class="TaskOneThemes.Views.MainView"
+             x:DataType="vm:MainViewModel"
+             x:Name="root">
+  
+   <UserControl.Resources>
+    <converters:ImageConverter x:Key="ImageConverter"/>
+  </UserControl.Resources>
+
+  <Design.DataContext>
+    <vm:MainViewModel />
+  </Design.DataContext>
+
+  <Grid>
+    <!-- Основной контент -->
+    <StackPanel>
+      <StackPanel Width="130" Height="30" Orientation="Horizontal" 
+                  VerticalAlignment="Top" Spacing="10" Margin="20 20 0 0" HorizontalAlignment="Left">
+
+        <Button Content="🏠" Width="43" Margin="0" Height="40" CornerRadius="0" Background="Transparent">
+          <Button.Flyout>
+            <MenuFlyout>
+              <MenuFlyout.Items>
+
+                <TextBlock Text="О нас" VerticalAlignment="Center" 
+                           ToolTip.Tip="Компания созданная за три дня!" FontSize="16"/>
+
+                <TextBlock Text="История заказов" 
+                           ToolTip.Tip="На данный момент ведуться работы😅" FontSize="16" 
+                           VerticalAlignment="Center"/>
+
+                <ComboBox ToolTip.Tip="Измени тему приложения" 
+                          SelectedIndex="{Binding SelInd}" 
+                          ItemsSource="{Binding Items}" 
+                          Width="120" VerticalAlignment="Center" 
+                          HorizontalAlignment="Right"/>
+
+              </MenuFlyout.Items>
+            </MenuFlyout>
+          </Button.Flyout>
+        </Button>
+
+        <TextBlock Margin="35 0 30 0" Text="Шауртур" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" />
+        <Button Content="🔎" Width="43" Margin="0" Height="40" CornerRadius="0" Background="Transparent"
+                Command="{Binding OpenSearchCommand}"/>
+
+      </StackPanel>
+    </StackPanel>
+
+    <!-- Окно поиска (изначально скрыто) -->
+    <Border x:Name="SearchPanel" 
+            BorderBrush="LightGray" 
+            BorderThickness="1"
+            CornerRadius="10"
+            Width="280" 
+            Height="400"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            IsVisible="{Binding IsSearchVisible}"
+            ZIndex="1000">
+        
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Stretch">
+                <TextBlock Text="Поиск" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Foreground="{DynamicResource ForegroundBrush}"/>
+                <Button Content="❌" Width="40" Height="30" Background="Transparent" BorderThickness="0"
+                        Command="{Binding CloseSearchCommand}" HorizontalAlignment="Right" Margin="0,0,0,0"/>
+            </StackPanel>
+            
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,10">
+                <TextBox Watermark="Введите название товара..." 
+                         Text="{Binding SearchText, Mode=TwoWay}"
+                         Width="200" 
+                         Margin="0,0,5,0"/>
+                <Button Content="Найти" FontSize="12"
+                        Command="{Binding PerformSearchCommand}"
+                        Width="60"/>
+            </StackPanel>
+            
+            <ScrollViewer Grid.Row="2" 
+                         VerticalScrollBarVisibility="Auto"
+                         Margin="0,0,0,10">
+                <ItemsControl ItemsSource="{Binding SearchResults}" 
+                             Background="Transparent">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <local:CardOnSearch 
+                                Width="240" 
+                                Title="{Binding Title}"
+                                Price="{Binding Price}"
+                                CornerRadius="10"
+                                CardBackground="{DynamicResource BackgroundBrush}"
+                                ImageSource="{Binding ImageSource, Converter={StaticResource ImageConverter}}"
+                                CardBorderBrush="LightGray"
+                                Command="{Binding DataContext.StaticCardCommand, ElementName=root}"
+                                CommandParameter="{Binding CommandParameter}"
+                                CardBorderThickness="1"
+                                Margin="2"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+            
+            <TextBlock Grid.Row="2" 
+                       Text="Ничего не найдено" 
+                       HorizontalAlignment="Center" 
+                       VerticalAlignment="Center"
+                       FontSize="16"
+                       Foreground="{DynamicResource ForegroundBrush}"
+                       IsVisible="{Binding HasNoSearchResults}"/>
+           
+        </Grid>
+    </Border>
+
+    <Rectangle x:Name="SearchOverlay" 
+               Fill="#80000000" 
+               IsVisible="{Binding IsSearchVisible}"
+               ZIndex="999"/>
+
+    <TabControl ZIndex="1" Width="300" TabStripPlacement="Bottom" VerticalAlignment="Bottom" 
+                HorizontalAlignment="Stretch" Margin="0,60,0,0"
+                IsEnabled="{Binding IsMainContentEnabled}">
+      <TabItem CornerRadius="5" Width="150"  HorizontalContentAlignment="Center" Header="Меню">
+       <StackPanel>
+		<ScrollViewer Margin="0 0 0 15" HorizontalScrollBarVisibility="Visible" Width="300">
+        <StackPanel Orientation="Horizontal" Margin="5 15 5 0">
+          <Button Content="Обновить" Width="110" Command="{Binding RefreshCommand}" />
+          <Button Content="Шаурма" Command="{Binding SaurSearch}" />
+          <Button Content="Бургер" Command="{Binding BurSearch}"/>
+          <Button Content="Десерты" Command="{Binding CakeSearch}"/>
+          <Button Content="Пицца" Command="{Binding PizzaSearch}"/>
+          <Button Content="Салат" Command="{Binding SaladSearch}"/>
+        </StackPanel>
+      </ScrollViewer>
+
+        <ScrollViewer ZIndex="-1" Margin="0,0,0,70" VerticalScrollBarVisibility="Auto" Height="500">
+            <ItemsControl ItemsSource="{Binding ListItems}" 
+                         Background="Transparent">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <local:CostumControl 
+                        Width="260" 
+                        Title="{Binding Title}"
+                        Description="{Binding Description}"
+                        CornerRadius="15"
+                        CardBackground="#2C3E50"
+                        ImageSource="{Binding ImageSource, Converter={StaticResource ImageConverter}}"
+                        CardBorderBrush="Gray"
+                        Command="{Binding DataContext.StaticCardCommand, ElementName=root}"
+                        CommandParameter="{Binding CommandParameter}"
+                        CardBorderThickness="2"
+                        Margin="0,0,0,10"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+       </StackPanel>
+      </TabItem>
+
+      <TabItem CornerRadius="5"  Width="145" HorizontalContentAlignment="Center" Header="Корзина">
+          <ScrollViewer Width="300" Margin="10" VerticalAlignment="Top">
+			          <StackPanel Width="280">
+          <StackPanel IsVisible="{Binding ShopVisible}" >
+		        <TextBlock Text="🛒 Корзина покупок" FontSize="18" FontWeight="Bold" 
+                     HorizontalAlignment="Center" Margin="0,20,0,10" Foreground="{DynamicResource ForegroundBrush}"/>
+                <TextBlock Text="Ваша корзина пуста" HorizontalAlignment="Center" 
+                     TextAlignment="Center" Margin="20" FontSize="16" Foreground="{DynamicResource ForegroundBrush}"/>
+          </StackPanel>
+
+          <ScrollViewer IsVisible="{Binding ListShopVisible}" 
+                       VerticalScrollBarVisibility="Auto"
+                       Height="300">
+            <ItemsControl ItemsSource="{Binding ListItemsShop}" 
+                         Background="Transparent">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <local:ShopCards 
+                        Width="260" 
+                        Title="{Binding Title}"
+                        Price="{Binding Price}"
+                        CornerRadius="15"
+                        CardBackground="#2C3E50"
+                        ImageSource="{Binding ImageSource, Converter={StaticResource ImageConverter}}"
+                        CardBorderBrush="Gray"
+                        Command="{Binding DataContext.DeleteCardCommand, ElementName=root}"
+                        CommandParameter="{Binding CommandParameter}"
+                        CardBorderThickness="2"
+                        Margin="0,0,0,10"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+            
+            <Border IsVisible="{Binding ListShopVisible}" CornerRadius="5" BorderBrush="#CFEFCC" BorderThickness="3">
+				<TextBlock Height="50" Margin="10 25 0 0" FontSize="20" HorizontalAlignment="Left" VerticalAlignment="Center" 
+                          Text="{Binding Cost}" Foreground="{DynamicResource ForegroundBrush}"/>
+            </Border>
+            
+          <StackPanel VerticalAlignment="Bottom">
+			   <Button Content="Перейти к оплате" Width="200" Margin="0,20,0,0" IsEnabled="{Binding En}" 
+                       VerticalAlignment="Bottom" HorizontalAlignment="Center" Command="{Binding Order}"/>
+          </StackPanel>
+
+        </StackPanel>
+          </ScrollViewer>
+      </TabItem>
+    </TabControl>
+  </Grid>
+  
+  <UserControl.Styles>
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="9"/>
+      <Setter Property="Height" Value="35"/>
+      <Setter Property="Margin" Value="0 0 8 0"/>
+      <Setter Property="Width" Value="100"/>
+      <Setter Property="FontSize" Value="18"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="Background" Value="#29E629"/>
+      <Setter Property="Foreground" Value="Black"/>
+    </Style>
+    
+    <Style Selector="Button:pointerover">
+      <Setter Property="Background" Value="#4A6572"/>
+    </Style>
+    
+    <Style Selector="Button:pressed">
+      <Setter Property="Background" Value="#1E3A5C"/>
+    </Style>
+    
+    <Style Selector="Button:focus">
+      <Setter Property="Background" Value="#1FB81F"/>                                                                                                                                                                                                                                                                                            
+      <Setter Property="Foreground" Value="#F2FFF2"/>                                                                                                                                                                                                                                                                                            
+    </Style>
+
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+    </Style>
+    
+    <Style Selector="TabItem:selected">
+      <Setter Property="Background" Value="#29E629"/>
+      <Setter Property="Foreground" Value="Black"/>
+    </Style>
+
+    <Style Selector="ItemsControl">
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+  </UserControl.Styles>
+</UserControl>

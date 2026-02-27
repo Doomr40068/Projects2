@@ -1,0 +1,59 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TaskOneThemes.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:taskonethemes="using:TaskOneThemes"
+        xmlns:views="clr-namespace:TaskOneThemes.Views"
+        mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="700"
+        MaxWidth="300" MaxHeight="700"
+        x:Class="TaskOneThemes.Views.MainWindow"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="TaskOneThemes">
+        <views:MainView />
+
+      <!--Тут можно изменить цвет для элементов BackgroundBrush, ForegroundBrush, 
+    если потребуеться можно добавить и другие к примеру BorderBrush.-->
+
+    <Window.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key='Light'>
+          <SolidColorBrush x:Key='BackgroundBrush'>White</SolidColorBrush>
+          <SolidColorBrush x:Key='ForegroundBrush'>Black</SolidColorBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key='Dark'>
+          <SolidColorBrush x:Key='BackgroundBrush'>Black</SolidColorBrush>
+          <SolidColorBrush x:Key='ForegroundBrush'>White</SolidColorBrush>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Window.Resources>
+
+<!--При надобности можно добавить сюда элементы которые надо изменить-->
+
+  <Window.Styles>
+    <Style Selector="Button">
+      <Setter Property="Background" Value="{DynamicResource BackgroundBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="{DynamicResource BackgroundBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+    </Style>
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+    </Style>    
+    <Style Selector="TabControl">
+      <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+    </Style> 
+    <Style Selector="Border">
+      <Setter Property="Background" Value="{DynamicResource BackgroundBrush}" />
+    </Style>
+    <Style Selector="taskonethemes|CostumControl">
+      <Setter Property="CardBackground" Value="{DynamicResource BackgroundBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}" />
+    </Style>
+  </Window.Styles>
+
+</Window>

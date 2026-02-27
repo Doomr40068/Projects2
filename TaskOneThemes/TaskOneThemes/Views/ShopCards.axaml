@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="300" d:DesignHeight="80"
+             x:Class="TaskOneThemes.ShopCards"
+             x:Name="userControl">
+
+
+        <Border   Background="{DynamicResource BackgroundBrush}"
+              BorderBrush="{Binding CardBorderBrush, ElementName=userControl}"
+              BorderThickness="{Binding CardBorderThickness, ElementName=userControl}"
+              CornerRadius="{Binding CornerRadius, ElementName=userControl}">
+        
+        <Grid RowDefinitions="Auto,*" Margin="0">
+
+            <StackPanel Orientation="Horizontal">
+	        <StackPanel Grid.Row="0" 
+                    ClipToBounds="True">
+                <Image Height="50" Width="50" Margin="10 " Source="{Binding ImageSource, ElementName=userControl}"
+                       Stretch="UniformToFill"/>
+            </StackPanel>
+            
+            <StackPanel Orientation="Horizontal" Grid.Row="1" 
+                        Margin="15"
+                        VerticalAlignment="Top">
+                <StackPanel>
+				<TextBlock Text="{Binding Title, ElementName=userControl}"
+                           FontSize="15"
+                           Width="70"
+                           HorizontalAlignment="Left"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource ForegroundBrush}"
+                           TextWrapping="Wrap"
+                           Margin="0 0 0 8"/>
+                
+                <TextBlock Text="{Binding Price, ElementName=userControl}"
+                           FontSize="12"
+                           Foreground="{DynamicResource ForegroundBrush}"
+                           TextWrapping="Wrap"
+                           Width="100"/>
+                </StackPanel>
+
+                <StackPanel VerticalAlignment="Bottom">
+				<Button VerticalAlignment="Bottom" CornerRadius="3" HorizontalAlignment="Right" 
+                        Width="40" Content="-" HorizontalContentAlignment="Center" 
+                        Margin="5 0 0 0" VerticalContentAlignment="Center"
+                        Foreground="Black" Height="40" FontSize="20" Background="Red"
+                        Command="{Binding Command, ElementName=userControl}"
+                        CommandParameter="{Binding CommandParameter, ElementName=userControl}"/>
+                </StackPanel>
+
+            </StackPanel>
+            </StackPanel>
+
+        </Grid>
+    </Border>
+
+</UserControl>
